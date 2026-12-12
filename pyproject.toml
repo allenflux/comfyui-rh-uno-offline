@@ -1,0 +1,14 @@
+[project]
+name = "comfyui-rh-uno-offline"
+description = "Offline-ready, memory-guarded repackaging of ComfyUI_RH_UNO with zero startup pip/network side effects and preflight RAM/VRAM OOM guards."
+version = "1.0.1"
+dependencies = []
+
+[project.urls]
+Repository = "https://github.com/allenflux/comfyui-rh-uno-offline"
+Upstream = "https://github.com/HM-RunningHub/ComfyUI_RH_UNO"
+
+[tool.comfy]
+PublisherId = "thirdparty"
+DisplayName = "ComfyUI_RH_UNO (Offline)"
+Icon = ""
