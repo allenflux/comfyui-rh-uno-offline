@@ -1,25 +1,20 @@
-# ComfyUI RH UNO
+<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="RH UNO · 将参考图中的主体放入文字描述的新场景"></h1>
+
+<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
 
 用 UNO 将一张或多张参考图中的主体放入文字描述的新场景。先加载模型、文本编码器和 VAE，再通过采样器控制画幅与引导强度。
 
-[节点索引](#catalog)　·　[打包说明](PACKAGING.md)　·　[原版说明](#original)
-
 ## 使用示例
 
-```mermaid
-flowchart LR
-    A["加载模型与编码组件"] --> B["接入主体参考图"] --> C["描述新场景并指定画幅"] --> D["采样生成主体图像"]
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style C fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style D fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![加载模型与编码组件 → 接入主体参考图 → 描述新场景并指定画幅 → 采样生成主体图像](docs-cn/art/workflow.svg)
+
+<a name="install"></a>
 
 ## 安装与定位
 
 接口参考版本 **1.0.4**　·　**2** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
 
-在已配置对应 Registry 的 ComfyUI 环境中，使用以下命令安装指定版本。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
 
 ```bash
 comfy node install comfyui-rh-uno-offline@1.0.4 --mode local --no-deps --exit-on-fail
@@ -31,7 +26,7 @@ comfy node install comfyui-rh-uno-offline@1.0.4 --mode local --no-deps --exit-on
 
 ## 节点索引
 
-点击节点名查看接线图。蓝色表示必填项，橙色表示可选项，绿色表示输出。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
+点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
 
 | 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
 |:---|:---|---:|:---|
@@ -44,15 +39,7 @@ comfy node install comfyui-rh-uno-offline@1.0.4 --mode local --no-deps --exit-on
 
 工作流标识 `RunningHub_UNO_Loadmodel`　·　菜单 `Runninghub/UNO`
 
-```mermaid
-flowchart LR
-    N["RunningHub UNO Loadmodel"]
-    A["model_type · COMBO"] -->|必填| N
-    N -->|输出| Z["uno_model · UNO_MODEL<br/>uno_clip · UNO_CLIP<br/>uno_vae · UNO_VAE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![RunningHub UNO Loadmodel · 接线图](docs-cn/art/node-001.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -67,17 +54,7 @@ flowchart LR
 
 工作流标识 `RunningHub_UNO_Sampler`　·　菜单 `examples`
 
-```mermaid
-flowchart LR
-    N["RunningHub UNO Sampler"]
-    A["uno_model · UNO_MODEL<br/>uno_clip · UNO_CLIP<br/>uno_vae · UNO_VAE<br/>prompt · STRING<br/>另有 6 项"] -->|必填| N
-    B["ref_images · IMAGE"] -->|可选| N
-    N -->|输出| Z["image_out · IMAGE"]
-    style N fill:#ede9fe,stroke:#8b5cf6,color:#4c1d95
-    style A fill:#e0f2fe,stroke:#0284c7,color:#0c4a6e
-    style B fill:#fef3c7,stroke:#d97706,color:#78350f
-    style Z fill:#ccfbf1,stroke:#0d9488,color:#134e4a
-```
+![RunningHub UNO Sampler · 接线图](docs-cn/art/node-002.svg)
 
 | 方向 | 端口或参数 | 数据类型 | 说明或取值 |
 |:---|:---|:---|:---|
@@ -95,6 +72,10 @@ flowchart LR
 | 输出 1 | `image_out` | `IMAGE` | 图像批次 |
 
 可作为工作流执行终点。
+
+## 参考资料
+
+[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
 
 <a name="original"></a>
 
