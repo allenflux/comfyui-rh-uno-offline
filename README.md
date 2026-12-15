@@ -1,41 +1,64 @@
-<h1 align="center"><img width="100%" src="docs-cn/art/header.svg" alt="RH UNO · 将参考图中的主体放入文字描述的新场景"></h1>
+# RH UNO
 
-<p align="center"><a href="#catalog"><img src="docs-cn/art/catalog.svg" alt="节点索引" width="144"></a>　<a href="#install"><img src="docs-cn/art/setup.svg" alt="安装指南" width="144"></a></p>
+简体中文 · [English](README.en.md)
 
-用 UNO 将一张或多张参考图中的主体放入文字描述的新场景。先加载模型、文本编码器和 VAE，再通过采样器控制画幅与引导强度。
+## 简介
 
-## 使用示例
+用 UNO 将一张或多张参考图中的主体放入文字描述的新场景。
 
-![加载模型与编码组件 → 接入主体参考图 → 描述新场景并指定画幅 → 采样生成主体图像](docs-cn/art/workflow.svg)
+**主要功能**
+
+- 支持一张或多张主体参考图
+- 画布宽高、引导强度和采样步数可分别调整
+- 同时提供生成模型、文本编码器和 VAE 输出
+
+<a name="catalog"></a>
+
+[查看全部 2 个节点及接线图](#ports)
+
+## 示例
+
+<details>
+<summary>将参考主体置入新场景</summary>
+
+相关节点　[RunningHub UNO Loadmodel](#node-1) · [RunningHub UNO Sampler](#node-2)
+
+![将参考主体置入新场景](docs-cn/art/workflow.svg)
+
+![RunningHub UNO Loadmodel 接线图](docs-cn/art/node-001.svg)
+
+</details>
+
+## ComfyUI 工作流
+
+在画布上添加 [RunningHub UNO Loadmodel](#node-1)。
+
+先加载生成模型、文本编码器和编解码器，再接入一张或多张主体参考图。用文字描述新环境，在采样器中设置画幅和引导强度。
+
+[将手办和水晶球合成到同一场景 · JSON](examples/uno_example_v2.json)
 
 <a name="install"></a>
 
-## 安装与定位
+## 安装
 
-接口参考版本 **1.0.4**　·　**2** 个节点　·　部署基线 **Linux x86_64 / Python 3.12 / ComfyUI 0.48.1**
-
-配置好对应的 Registry 后，执行以下命令。`--no-deps` 会跳过依赖安装，运行时使用镜像和包内提供的依赖。
+先安装 [ComfyUI](https://github.com/Comfy-Org/ComfyUI) 和 `comfy-cli`，将 CLI 指向提供此版本的 Registry。
 
 ```bash
 comfy node install comfyui-rh-uno-offline@1.0.4 --mode local --no-deps --exit-on-fail
 ```
 
-重启 ComfyUI 后，在画布上双击并搜索 **RunningHub UNO Loadmodel**。导入 API 工作流时，用下表中的 `class_type` 核对节点标识。
+`--no-deps` 会跳过依赖安装，运行时使用镜像和包中已有的依赖。重启 ComfyUI 后，双击画布搜索 `RunningHub UNO Sampler`。
 
-<a name="catalog"></a>
+参考环境为 Linux x86_64、Python 3.12 和 ComfyUI 0.48.1。
 
-## 节点索引
+<a name="ports"></a>
 
-点击节点名查看接线图。实线表示必填输入或输出，虚线表示可选输入。`COMBO` 表示下拉选择。端口较多时，图中每组展示前四项，完整顺序见图下方的表格。
-
-| 节点接线图 | 工作流 class_type | 必填 / 可选 | 输出类型 |
-|:---|:---|---:|:---|
-| [RunningHub UNO Loadmodel](#node-1) | `RunningHub_UNO_Loadmodel` | 1 / 0 | `UNO_MODEL` · `UNO_CLIP` · `UNO_VAE` |
-| [RunningHub UNO Sampler](#node-2) | `RunningHub_UNO_Sampler` | 10 / 1 | `IMAGE` |
+## 参数与接线图
 
 <a name="node-1"></a>
 
-### RunningHub UNO Loadmodel
+<details>
+<summary>RunningHub UNO Loadmodel</summary>
 
 工作流标识 `RunningHub_UNO_Loadmodel`　·　菜单 `Runninghub/UNO`
 
@@ -48,9 +71,12 @@ comfy node install comfyui-rh-uno-offline@1.0.4 --mode local --no-deps --exit-on
 | 输出 2 | `uno_clip` | `UNO_CLIP` | — |
 | 输出 3 | `uno_vae` | `UNO_VAE` | — |
 
+</details>
+
 <a name="node-2"></a>
 
-### RunningHub UNO Sampler
+<details>
+<summary>RunningHub UNO Sampler</summary>
 
 工作流标识 `RunningHub_UNO_Sampler`　·　菜单 `examples`
 
@@ -73,13 +99,13 @@ comfy node install comfyui-rh-uno-offline@1.0.4 --mode local --no-deps --exit-on
 
 可作为工作流执行终点。
 
-## 参考资料
+</details>
 
-[打包说明](PACKAGING.md)　 / 　[原版说明](#original)
+---
+
+[打包说明](PACKAGING.md)
 
 <a name="original"></a>
-
-## 原版说明
 
 <details>
 <summary>展开查看原有文档、来源与版本说明</summary>
